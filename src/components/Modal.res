@@ -29,22 +29,27 @@ type presentationStyle = [
   | #overFullScreen
 ]
 
-@react.component @module("react-native")
-external make: (
-  ~ref: ref=?,
-  // Modal props
-  ~animationType: animationType=?,
-  ~backdropColor: Color.t=?,
-  ~hardwareAccelerated: bool=?,
-  ~navigationBarTranslucent: bool=?,
-  ~onDismiss: unit => unit=?,
-  ~onOrientationChange: orientationChangeEvent => unit=?,
-  ~onRequestClose: unit => unit=?,
-  ~onShow: unit => unit=?,
-  ~presentationStyle: presentationStyle=?,
-  ~statusBarTranslucent: bool=?,
-  ~supportedOrientations: array<orientation>=?,
-  ~transparent: bool=?,
-  ~visible: bool=?,
-  ~children: React.element=?,
-) => React.element = "Modal"
+type modalProps = {
+  animationType?: animationType,
+  backdropColor?: Color.t,
+  hardwareAccelerated?: bool,
+  navigationBarTranslucent?: bool,
+  onDismiss?: unit => unit,
+  onOrientationChange?: orientationChangeEvent => unit,
+  onRequestClose?: unit => unit,
+  onShow?: unit => unit,
+  presentationStyle?: presentationStyle,
+  statusBarTranslucent?: bool,
+  supportedOrientations?: array<orientation>,
+  transparent?: bool,
+  visible?: bool,
+  children?: React.element,
+}
+
+type props = {
+  ref?: ref,
+  ...modalProps,
+}
+
+@module("react-native")
+external make: React.component<props> = "Modal"
